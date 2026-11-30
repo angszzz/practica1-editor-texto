@@ -16,7 +16,7 @@ namespace practica1
 
         readonly List<string> P_Res_Tipo = new List<string>
         {
-            "char", "double", "float", "int", "long", "short", "signed", "unsigned", "void"
+            "char", "double", "float", "int", "long", "short", "signed", "unsigned", "void", "bool"
         };
 
         readonly List<string> P_Reservadas = new List<string>
@@ -25,7 +25,7 @@ namespace practica1
             "double", "else", "enum", "extern", "float", "for", "goto", "if",
             "int", "long", "register", "return", "short", "signed", "sizeof", "static",
             "struct", "switch", "typedef", "union", "unsigned", "void", "volatile", "while",
-            "include", "define", "main"
+            "include", "define", "main", "bool"
         };
 
         public Form1()
@@ -560,7 +560,7 @@ namespace practica1
             while (token != "}" && token != "Fin")
             {
                 int errores = N_error;
-                bool esEstructura = token == "if" || token == "switch";
+                bool esEstructura = token == "if" || token == "switch" || token == "while" || token == "do";
                 Sentencia();
                 if (N_error > errores && !esEstructura) Saltar_Sentencia();
                 Saltar_Vacios();
@@ -577,6 +577,8 @@ namespace practica1
             else if (token == "return") Sentencia_Return();
             else if (token == "break") Sentencia_Break();
             else if (token == "switch") Sentencia_Switch();
+            else if (token == "while") Sentencia_While();
+            else if (token == "do") Sentencia_Do();
             else ErrorS(token, "sentencia válida");
         }
 
