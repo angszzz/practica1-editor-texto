@@ -48,7 +48,7 @@ Si el encabezado del `while` tiene un error, el analizador avanza hasta la llave
 
 ### Ejemplo
 
-Para este archivo, al que le falta el `;` del `do-while` en la línea 11:
+Para este archivo, al que le falta el `;` del `do-while` en la línea 12:
 
 ```c
 #include <stdio.h>
@@ -71,7 +71,7 @@ La caja de mensajes muestra:
 
 ```
 Analizando sintaxis...
-Línea 11: error de sintaxis 'salto de línea', se esperaba ;
+Línea 12: error de sintaxis 'salto de línea', se esperaba ;
 Errores sintácticos: 1
 ```
 
