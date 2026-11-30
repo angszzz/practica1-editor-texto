@@ -8,6 +8,7 @@ Cada práctica vive en su propia rama. La práctica más reciente aparece primer
 
 | Práctica | Rama | Qué agrega |
 |---|---|---|
+| 9. Análisis sintáctico: ciclos `while` y `do-while` | `practica9` | Verificación de los ciclos `while` y `do-while` y del tipo `bool` en las declaraciones. |
 | 8. Análisis sintáctico: selección múltiple `switch` | `practica8` | Verificación de `switch` con sus etiquetas `case` y `default` y las sentencias de cada caso. |
 | 7. Análisis sintáctico: condicional `if-else` | `practica7` | Verificación de `if`, `if-else`, `return` y `break` dentro de los bloques. |
 | 6. Análisis sintáctico: función principal | `practica6` | Verificación de `main`, su bloque de sentencias, las declaraciones locales y las asignaciones. |
@@ -17,6 +18,62 @@ Cada práctica vive en su propia rama. La práctica más reciente aparece primer
 | 1. Editor de texto | `main` | Editor tipo Bloc de notas con el menú Archivo. |
 
 La práctica 3 fue un reporte independiente sobre traductores y no modifica este proyecto.
+
+---
+
+## Práctica 9: Estructuras cíclicas WHILE y DO-WHILE
+
+Continúa el analizador sintáctico. Los bloques de sentencias ahora aceptan los ciclos `while` y `do-while`.
+
+### Qué verifica
+
+| Sentencia | Estructura |
+|---|---|
+| `while` | `while ( condición ) { ... }` |
+| `do-while` | `do { ... } while ( condición ) ;` |
+
+La condición es un valor, como `while(condicion)`. El cuerpo de los dos ciclos se revisa igual que el bloque de `main`, así que puede contener cualquier sentencia, incluso otro ciclo. En el `do-while`, el `while` puede ir pegado a la llave de cierre o en la línea siguiente, y la estructura termina con `;`.
+
+También se agregó `bool` como tipo de dato, para aceptar declaraciones como `bool condicion = true;`. El valor `true` se lee como identificador.
+
+### Cómo funciona
+
+| Función | Qué revisa |
+|---|---|
+| `Sentencia` | Ahora también reconoce `while` y `do` |
+| `Sentencia_While` | `while`, la condición entre paréntesis y el bloque |
+| `Sentencia_Do` | `do`, el bloque y después `while`, la condición entre paréntesis y el `;` |
+
+Si el encabezado del `while` tiene un error, el analizador avanza hasta la llave del bloque y lo revisa de todos modos. Si el error está en la parte final del `do-while`, salta al final de esa línea.
+
+### Ejemplo
+
+Para este archivo, al que le falta el `;` del `do-while` en la línea 11:
+
+```c
+#include <stdio.h>
+int main()
+{
+    bool condicion = true;
+
+    while(condicion)
+    {
+    }
+
+    do{
+
+    }while(condicion)
+ return 0;
+}
+```
+
+La caja de mensajes muestra:
+
+```
+Analizando sintaxis...
+Línea 11: error de sintaxis 'salto de línea', se esperaba ;
+Errores sintácticos: 1
+```
 
 ---
 
