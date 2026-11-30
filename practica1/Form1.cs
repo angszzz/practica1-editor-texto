@@ -702,11 +702,64 @@ namespace practica1
             while (token != "case" && token != "default" && token != "}" && token != "Fin")
             {
                 int errores = N_error;
-                bool esEstructura = token == "if" || token == "switch";
+                bool esEstructura = token == "if" || token == "switch" || token == "while" || token == "do";
                 Sentencia();
                 if (N_error > errores && !esEstructura) Saltar_Sentencia();
                 Saltar_Vacios();
             }
+        }
+
+        private void Sentencia_While()
+        {
+            int errores = N_error;
+            token = Siguiente();
+            if (token != "(") ErrorS(token, "(");
+            else if (Constante() == 0) ErrorS(token, "condición");
+            else
+            {
+                token = Siguiente();
+                if (token == ")") token = Siguiente();
+                else ErrorS(token, ")");
+            }
+
+            if (N_error > errores)
+            {
+                while (token != "{" && token != "LF" && token != "Fin")
+                {
+                    token = Siguiente();
+                }
+            }
+
+            Bloque_Sentencias();
+        }
+
+        private void Sentencia_Do()
+        {
+            token = Siguiente();
+            Bloque_Sentencias();
+            Saltar_Vacios();
+
+            int errores = N_error;
+            if (token != "while") ErrorS(token, "while");
+            else
+            {
+                token = Siguiente();
+                if (token != "(") ErrorS(token, "(");
+                else if (Constante() == 0) ErrorS(token, "condición");
+                else
+                {
+                    token = Siguiente();
+                    if (token != ")") ErrorS(token, ")");
+                    else
+                    {
+                        token = Siguiente();
+                        if (token == ";") token = Siguiente();
+                        else ErrorS(token, ";");
+                    }
+                }
+            }
+
+            if (N_error > errores) Saltar_Sentencia();
         }
 
         private void Declaracion_Local()
