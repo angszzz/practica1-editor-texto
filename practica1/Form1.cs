@@ -560,7 +560,7 @@ namespace practica1
             while (token != "}" && token != "Fin")
             {
                 int errores = N_error;
-                bool esEstructura = token == "if" || token == "switch" || token == "while" || token == "do";
+                bool esEstructura = token == "if" || token == "switch" || token == "while" || token == "do" || token == "for";
                 Sentencia();
                 if (N_error > errores && !esEstructura) Saltar_Sentencia();
                 Saltar_Vacios();
@@ -579,6 +579,7 @@ namespace practica1
             else if (token == "switch") Sentencia_Switch();
             else if (token == "while") Sentencia_While();
             else if (token == "do") Sentencia_Do();
+            else if (token == "for") Sentencia_For();
             else ErrorS(token, "sentencia válida");
         }
 
@@ -704,7 +705,7 @@ namespace practica1
             while (token != "case" && token != "default" && token != "}" && token != "Fin")
             {
                 int errores = N_error;
-                bool esEstructura = token == "if" || token == "switch" || token == "while" || token == "do";
+                bool esEstructura = token == "if" || token == "switch" || token == "while" || token == "do" || token == "for";
                 Sentencia();
                 if (N_error > errores && !esEstructura) Saltar_Sentencia();
                 Saltar_Vacios();
@@ -762,6 +763,124 @@ namespace practica1
             }
 
             if (N_error > errores) Saltar_Sentencia();
+        }
+
+        private void Sentencia_For()
+        {
+            int errores = N_error;
+            token = Siguiente();
+            if (token != "(") ErrorS(token, "(");
+            else if (!Inicio_For()) { }
+            else if (token != ";") ErrorS(token, ";");
+            else if (!Condicion_For()) { }
+            else if (token != ";") ErrorS(token, ";");
+            else if (!Incremento_For()) { }
+            else if (token != ")") ErrorS(token, ")");
+            else token = Siguiente();
+
+            if (N_error > errores)
+            {
+                while (token != "{" && token != "LF" && token != "Fin")
+                {
+                    token = Siguiente();
+                }
+            }
+
+            Bloque_Sentencias();
+        }
+
+        private bool Inicio_For()
+        {
+            token = Siguiente();
+            if (token != "identificador")
+            {
+                ErrorS(token, "identificador");
+                return false;
+            }
+            token = Siguiente();
+            if (token != "=")
+            {
+                ErrorS(token, "=");
+                return false;
+            }
+            token = Siguiente();
+            if (token == "=") token = Siguiente();
+            if (!Valor())
+            {
+                ErrorS(token, "valor");
+                return false;
+            }
+            token = Siguiente();
+            return true;
+        }
+
+        private bool Condicion_For()
+        {
+            token = Siguiente();
+            if (!Valor())
+            {
+                ErrorS(token, "valor");
+                return false;
+            }
+            token = Siguiente();
+            if (token == "<" || token == ">")
+            {
+                token = Siguiente();
+                if (token == "=") token = Siguiente();
+            }
+            else if (token == "=" || token == "!")
+            {
+                token = Siguiente();
+                if (token != "=")
+                {
+                    ErrorS(token, "=");
+                    return false;
+                }
+                token = Siguiente();
+            }
+            else
+            {
+                ErrorS(token, "operador relacional");
+                return false;
+            }
+            if (!Valor())
+            {
+                ErrorS(token, "valor");
+                return false;
+            }
+            token = Siguiente();
+            return true;
+        }
+
+        private bool Incremento_For()
+        {
+            token = Siguiente();
+            if (token != "identificador")
+            {
+                ErrorS(token, "identificador");
+                return false;
+            }
+            token = Siguiente();
+            if (token != "+" && token != "-")
+            {
+                ErrorS(token, "++ o --");
+                return false;
+            }
+            string operador = token;
+            token = Siguiente();
+            if (token != operador)
+            {
+                ErrorS(token, operador);
+                return false;
+            }
+            token = Siguiente();
+            return true;
+        }
+
+        private bool Valor()
+        {
+            if (token == "-") token = Siguiente();
+            return token == "numero_entero" || token == "numero_real" || token == "identificador" || token == "caracter";
         }
 
         private void Declaracion_Local()
