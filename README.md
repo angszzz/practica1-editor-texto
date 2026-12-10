@@ -17,8 +17,6 @@ Cada práctica vive en su propia rama. La práctica más reciente aparece primer
 | 2. Análisis léxico | `practica2` | Lectura del archivo fuente carácter por carácter, reconocimiento de tokens y reporte de errores léxicos. |
 | 1. Editor de texto | `main` | Editor tipo Bloc de notas con el menú Archivo. |
 
-La práctica 3 fue un reporte independiente sobre traductores y no modifica este proyecto.
-
 ---
 
 ## Práctica 9: Estructuras cíclicas WHILE y DO-WHILE
