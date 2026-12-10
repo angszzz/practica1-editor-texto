@@ -8,6 +8,7 @@ Cada práctica vive en su propia rama. La práctica más reciente aparece primer
 
 | Práctica | Rama | Qué agrega |
 |---|---|---|
+| 10. Análisis sintáctico: ciclo `for` | `practica10` | Verificación del ciclo `for` con sus tres partes: inicio, condición e incremento. |
 | 9. Análisis sintáctico: ciclos `while` y `do-while` | `practica9` | Verificación de los ciclos `while` y `do-while` y del tipo `bool` en las declaraciones. |
 | 8. Análisis sintáctico: selección múltiple `switch` | `practica8` | Verificación de `switch` con sus etiquetas `case` y `default` y las sentencias de cada caso. |
 | 7. Análisis sintáctico: condicional `if-else` | `practica7` | Verificación de `if`, `if-else`, `return` y `break` dentro de los bloques. |
@@ -18,6 +19,66 @@ Cada práctica vive en su propia rama. La práctica más reciente aparece primer
 | 1. Editor de texto | `main` | Editor tipo Bloc de notas con el menú Archivo. |
 
 La práctica 3 fue un reporte independiente sobre traductores y no modifica este proyecto.
+
+---
+
+## Práctica 10: Estructura cíclica FOR
+
+Continúa el analizador sintáctico. Los bloques de sentencias ahora aceptan el ciclo `for`.
+
+### Qué verifica
+
+`for ( inicio ; condición ; incremento ) { ... }`
+
+| Parte | Estructura | Ejemplos |
+|---|---|---|
+| Inicio | variable, `=` o `==`, valor | `i=0`, `j==2` |
+| Condición | valor, operador relacional, valor | `j<10`, `i>=n`, `i!=0` |
+| Incremento | variable seguida de `++` o `--` | `j++`, `i--` |
+
+Los operadores relacionales aceptados son `<`, `>`, `<=`, `>=`, `==` y `!=`. Un valor puede ser un número, un carácter o una variable, con signo `-` opcional. El cuerpo se revisa igual que el bloque de `main`, así que los ciclos `for` se pueden anidar entre sí y con las demás estructuras.
+
+El inicio acepta `==` porque así viene en el ejemplo de la práctica (`for(j==2;...)`); en C compila, aunque lo usual es `=`.
+
+### Cómo funciona
+
+| Función | Qué revisa |
+|---|---|
+| `Sentencia` | Ahora también reconoce `for` |
+| `Sentencia_For` | `(`, las tres partes con sus dos `;`, el `)` y el bloque |
+| `Inicio_For` | La parte de inicio |
+| `Condicion_For` | La condición |
+| `Incremento_For` | El incremento |
+| `Valor` | Que el token actual sea un número, carácter o variable |
+
+El analizador léxico escribe cada símbolo por separado, así que operadores como `<=`, `==` y `++` llegan como dos tokens; las funciones del `for` revisan el primero y después el segundo. Si el encabezado tiene un error, el analizador avanza hasta la llave del bloque y lo revisa de todos modos.
+
+### Ejemplo
+
+Para este archivo, al que le falta el `;` después de la condición en la línea 5:
+
+```c
+#include <stdio.h>
+int main()
+{ int i,j;
+
+    for(j==2;j<10 j++)
+    {
+        for(i==1;i<10;i++)
+          {
+          }
+    }
+ return 0;
+}
+```
+
+La caja de mensajes muestra:
+
+```
+Analizando sintaxis...
+Línea 5: error de sintaxis 'identificador', se esperaba ;
+Errores sintácticos: 1
+```
 
 ---
 
