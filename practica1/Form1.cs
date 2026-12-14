@@ -802,16 +802,14 @@ namespace practica1
         private void Sentencia_Return()
         {
             token = Siguiente();
-            if (token != ";")
+            if (token == "-") token = Siguiente();
+            if (token != "numero_entero" && token != "numero_real" && token != "identificador" && token != "caracter")
             {
-                if (token == "-") token = Siguiente();
-                if (token != "numero_entero" && token != "numero_real" && token != "identificador" && token != "caracter")
-                {
-                    ErrorS(token, "valor o ;");
-                    return;
-                }
-                token = Siguiente();
+                ErrorS(token, "valor de retorno");
+                if (token == ";") token = Siguiente();
+                return;
             }
+            token = Siguiente();
             if (token == ";") token = Siguiente();
             else ErrorS(token, ";");
         }
