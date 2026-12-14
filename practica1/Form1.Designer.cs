@@ -27,6 +27,7 @@ namespace practica1
             this.richTextBox1 = new System.Windows.Forms.RichTextBox();
             this.compilarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.analizarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.traducirToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.richTextBox2 = new System.Windows.Forms.RichTextBox();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -92,7 +93,8 @@ namespace practica1
             // compilarToolStripMenuItem
             //
             this.compilarToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.analizarToolStripMenuItem});
+            this.analizarToolStripMenuItem,
+            this.traducirToolStripMenuItem});
             this.compilarToolStripMenuItem.Name = "compilarToolStripMenuItem";
             this.compilarToolStripMenuItem.Size = new System.Drawing.Size(64, 20);
             this.compilarToolStripMenuItem.Text = "Compilar";
@@ -103,6 +105,13 @@ namespace practica1
             this.analizarToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.analizarToolStripMenuItem.Text = "Analizar";
             this.analizarToolStripMenuItem.Click += new System.EventHandler(this.analizarToolStripMenuItem_Click);
+            //
+            // traducirToolStripMenuItem
+            //
+            this.traducirToolStripMenuItem.Name = "traducirToolStripMenuItem";
+            this.traducirToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.traducirToolStripMenuItem.Text = "Traducir";
+            this.traducirToolStripMenuItem.Click += new System.EventHandler(this.traducirToolStripMenuItem_Click);
             //
             // richTextBox1
             //
@@ -154,6 +163,7 @@ namespace practica1
         private System.Windows.Forms.RichTextBox richTextBox1;
         private System.Windows.Forms.ToolStripMenuItem compilarToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem analizarToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem traducirToolStripMenuItem;
         private System.Windows.Forms.RichTextBox richTextBox2;
     }
 }

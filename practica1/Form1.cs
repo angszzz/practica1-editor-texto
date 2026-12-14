@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using System.IO;
+using System.Text;
 
 namespace practica1
 {
@@ -26,6 +27,16 @@ namespace practica1
             "int", "long", "register", "return", "short", "signed", "sizeof", "static",
             "struct", "switch", "typedef", "union", "unsigned", "void", "volatile", "while",
             "include", "define", "main", "bool"
+        };
+
+        readonly Dictionary<string, string> Equivalencias = new Dictionary<string, string>
+        {
+            { "int", "ENTERO" }, { "float", "DECIMAL" }, { "double", "DECIMAL" }, { "char", "CARACTER" },
+            { "bool", "LOGICO" }, { "void", "VACIO" }, { "if", "SI" }, { "else", "SINO" },
+            { "while", "MIENTRAS" }, { "do", "HACER" }, { "for", "PARA" }, { "switch", "SEGUN" },
+            { "case", "CASO" }, { "default", "OTRO" }, { "break", "ROMPER" }, { "return", "RETORNAR" },
+            { "printf", "IMPRIMIR" }, { "scanf", "LEER" }, { "main", "PRINCIPAL" }, { "include", "INCLUIR" },
+            { "define", "DEFINIR" }
         };
 
         public Form1()
@@ -320,6 +331,121 @@ namespace practica1
 
             richTextBox2.AppendText("Errores léxicos: " + N_error + "\n");
             if (N_error == 0) A_Sintactico();
+        }
+
+        private void traducirToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (richTextBox1.Text.Trim() == "")
+            {
+                richTextBox2.Text = "No hay código para traducir.\n";
+                return;
+            }
+
+            string traduccion = Traducir(richTextBox1.Text);
+            richTextBox2.Text = traduccion;
+
+            guardar();
+            if (archivo != null)
+            {
+                File.WriteAllText(Path.ChangeExtension(archivo, ".trad"), traduccion.Replace("\n", "\r\n"));
+            }
+        }
+
+        private string Traducir(string codigo)
+        {
+            StringBuilder salida = new StringBuilder();
+            int i = 0, parentesis = 0, llavesArreglo = 0;
+            bool enComentario = false;
+
+            while (i < codigo.Length)
+            {
+                char c = codigo[i];
+                if (enComentario)
+                {
+                    if (c == '*' && i + 1 < codigo.Length && codigo[i + 1] == '/')
+                    {
+                        salida.Append("*/");
+                        enComentario = false;
+                        i += 2;
+                    }
+                    else
+                    {
+                        salida.Append(c);
+                        i++;
+                    }
+                }
+                else if (c == '/' && i + 1 < codigo.Length && codigo[i + 1] == '*')
+                {
+                    salida.Append("/*");
+                    enComentario = true;
+                    i += 2;
+                }
+                else if (c == '/' && i + 1 < codigo.Length && codigo[i + 1] == '/')
+                {
+                    int fin = codigo.IndexOf('\n', i);
+                    if (fin == -1) fin = codigo.Length;
+                    salida.Append(codigo, i, fin - i);
+                    i = fin;
+                }
+                else if (c == '"' || c == '\'')
+                {
+                    int j = i + 1;
+                    while (j < codigo.Length && codigo[j] != c && codigo[j] != '\n')
+                    {
+                        if (codigo[j] == '\\') j++;
+                        j++;
+                    }
+                    if (j < codigo.Length && codigo[j] == c) j++;
+                    if (j > codigo.Length) j = codigo.Length;
+                    salida.Append(codigo, i, j - i);
+                    i = j;
+                }
+                else if (char.IsLetter(c) || c == '_')
+                {
+                    int j = i;
+                    while (j < codigo.Length && (char.IsLetterOrDigit(codigo[j]) || codigo[j] == '_')) j++;
+                    string palabra = codigo.Substring(i, j - i);
+                    salida.Append(Equivalencias.ContainsKey(palabra) ? Equivalencias[palabra] : palabra);
+                    i = j;
+                }
+                else
+                {
+                    if (c == '(') parentesis++;
+                    if (c == ')' && parentesis > 0) parentesis--;
+
+                    if (c == '{' && (llavesArreglo > 0 || Anterior(codigo, i) == '='))
+                    {
+                        llavesArreglo++;
+                        salida.Append(c);
+                    }
+                    else if (c == '}' && llavesArreglo > 0)
+                    {
+                        llavesArreglo--;
+                        salida.Append(c);
+                    }
+                    else if (c == '{') Agregar_Palabra(salida, codigo, i, "INICIO");
+                    else if (c == '}') Agregar_Palabra(salida, codigo, i, "FIN");
+                    else if (c == ';' && parentesis == 0) { }
+                    else if (c == '#') { }
+                    else salida.Append(c);
+                    i++;
+                }
+            }
+            return salida.ToString();
+        }
+
+        private char Anterior(string codigo, int i)
+        {
+            i--;
+            while (i >= 0 && char.IsWhiteSpace(codigo[i])) i--;
+            return i >= 0 ? codigo[i] : ' ';
+        }
+
+        private void Agregar_Palabra(StringBuilder salida, string codigo, int i, string palabra)
+        {
+            if (salida.Length > 0 && !char.IsWhiteSpace(salida[salida.Length - 1])) salida.Append(' ');
+            salida.Append(palabra);
+            if (i + 1 < codigo.Length && !char.IsWhiteSpace(codigo[i + 1])) salida.Append(' ');
         }
 
         private void A_Sintactico()
