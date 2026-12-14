@@ -8,7 +8,7 @@ Cada práctica vive en su propia rama. La práctica más reciente aparece primer
 
 | Práctica | Rama | Qué agrega |
 |---|---|---|
-| Traductor | `traductor` | Agrega la opción Traducir, que convierte el código C a pseudocódigo en español y lo guarda en un archivo `.trad`. |
+| Traductor | `final` | Agrega la opción Traducir, que convierte el código C a pseudocódigo en español y lo guarda en un archivo `.trad`. |
 | Proyecto final | `practica11-final` | Integra todas las fases y analiza el código de ejemplo completo. Agrega la lista de variables globales separadas por coma y el análisis de las declaraciones de función. |
 | 10. Análisis sintáctico: ciclo `for` | `practica10` | Verificación del ciclo `for` con sus tres partes: inicio, condición e incremento. |
 | 9. Análisis sintáctico: ciclos `while` y `do-while` | `practica9` | Verificación de los ciclos `while` y `do-while` y del tipo `bool` en las declaraciones. |
@@ -24,7 +24,7 @@ Cada práctica vive en su propia rama. La práctica más reciente aparece primer
 
 ## Traductor
 
-Rama: `traductor`, basada en `practica11-final`.
+Rama: `final`, basada en `practica11-final`.
 
 Agrega la opción **Compilar > Traducir**. El programa recorre el código y reemplaza las palabras de C por su equivalente en español. Muestra el resultado en la ventana de mensajes y lo guarda en un archivo `.trad` junto al `.c`.
 
