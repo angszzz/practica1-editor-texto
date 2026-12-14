@@ -427,25 +427,37 @@ namespace practica1
 
         private void Dec_VGlobal()
         {
-            token = Siguiente();
-            switch (token)
+            while (true)
             {
-                case "=":
-                    if (Constante() == 1)
-                    {
-                        token = Siguiente();
-                        if (token == ";") token = Siguiente();
-                        else ErrorS(token, ";");
-                    }
-                    else
+                token = Siguiente();
+                if (token == "[")
+                {
+                    D_Arreglos();
+                    return;
+                }
+                if (token == "=")
+                {
+                    if (Constante() == 0)
                     {
                         ErrorS(token, "inicialización global válida");
+                        return;
                     }
-                    break;
-                case "[": D_Arreglos(); break;
-                case ";": token = Siguiente(); break;
-                default: ErrorS(token, ";"); break;
+                    token = Siguiente();
+                }
+                if (token == ",")
+                {
+                    token = Siguiente();
+                    if (token != "identificador")
+                    {
+                        ErrorS(token, "identificador");
+                        return;
+                    }
+                    continue;
+                }
+                break;
             }
+            if (token == ";") token = Siguiente();
+            else ErrorS(token, ";");
         }
 
         private int Constante()
@@ -526,7 +538,55 @@ namespace practica1
 
         private void Dec_Funcion()
         {
-            Saltar_linea();
+            int errores = N_error;
+            token = Siguiente();
+            if (token != "(")
+            {
+                ErrorS(token, "(");
+                while (token != "LF" && token != "Fin") token = Siguiente();
+                return;
+            }
+            token = Siguiente();
+            if (token != ")")
+            {
+                while (true)
+                {
+                    if (!P_Res_Tipo.Contains(token))
+                    {
+                        ErrorS(token, "tipo de parámetro");
+                        break;
+                    }
+                    token = Siguiente();
+                    if (token != "identificador")
+                    {
+                        ErrorS(token, "identificador");
+                        break;
+                    }
+                    token = Siguiente();
+                    if (token == ",")
+                    {
+                        token = Siguiente();
+                        continue;
+                    }
+                    break;
+                }
+            }
+
+            if (N_error == errores)
+            {
+                if (token != ")") ErrorS(token, ") o ,");
+                else
+                {
+                    token = Siguiente();
+                    if (token == ";") token = Siguiente();
+                    else ErrorS(token, ";");
+                }
+            }
+
+            if (N_error > errores)
+            {
+                while (token != "LF" && token != "Fin") token = Siguiente();
+            }
         }
 
         private void F_Main()

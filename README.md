@@ -8,6 +8,7 @@ Cada práctica vive en su propia rama. La práctica más reciente aparece primer
 
 | Práctica | Rama | Qué agrega |
 |---|---|---|
+| Proyecto final | `practica11-final` | Integra todas las fases y analiza el código de ejemplo completo. Agrega la lista de variables globales separadas por coma y el análisis de las declaraciones de función. |
 | 10. Análisis sintáctico: ciclo `for` | `practica10` | Verificación del ciclo `for` con sus tres partes: inicio, condición e incremento. |
 | 9. Análisis sintáctico: ciclos `while` y `do-while` | `practica9` | Verificación de los ciclos `while` y `do-while` y del tipo `bool` en las declaraciones. |
 | 8. Análisis sintáctico: selección múltiple `switch` | `practica8` | Verificación de `switch` con sus etiquetas `case` y `default` y las sentencias de cada caso. |
@@ -17,6 +18,27 @@ Cada práctica vive en su propia rama. La práctica más reciente aparece primer
 | 4. Análisis sintáctico: `#include` | `practica4` | Verificación de la cabecera del programa y de la directiva de procesador `#include`. |
 | 2. Análisis léxico | `practica2` | Lectura del archivo fuente carácter por carácter, reconocimiento de tokens y reporte de errores léxicos. |
 | 1. Editor de texto | `main` | Editor tipo Bloc de notas con el menú Archivo. |
+
+---
+
+## Proyecto final
+
+Rama de evaluación final. Reúne todas las fases del compilador (análisis léxico y sintáctico) para analizar un programa completo en C con todas las estructuras vistas en el semestre: directivas `#include`, declaraciones globales, arreglos, declaraciones de función, la función `main` y, dentro de ella, condicionales `if-else`, `switch`, y los ciclos `while`, `do-while` y `for`, incluso anidados.
+
+### Qué se agregó sobre la práctica 10
+
+Partiendo de `practica10`, se completaron dos puntos para que el código de ejemplo se analice sin errores:
+
+| Función | Antes | Ahora |
+|---|---|---|
+| `Dec_VGlobal` | Aceptaba una sola variable global por línea | Acepta varias separadas por coma, como `int a,b,c=5;`, cada una con su valor opcional o como arreglo |
+| `Dec_Funcion` | Solo saltaba la línea del prototipo | Analiza la declaración de función: el `(`, cada parámetro (`tipo identificador`) separado por comas, el `)` y el `;` |
+
+### Comportamiento
+
+- El código de ejemplo completo se analiza con **0 errores léxicos y 0 errores sintácticos**.
+- Al introducir un error en una estructura (una directiva, una declaración, un parámetro, una condición, una etiqueta `case`, un ciclo), el analizador lo reporta en su línea con el token encontrado y el esperado, y continúa revisando el resto gracias a la recuperación de errores.
+- Los comentarios (`//` y `/* */`) se identifican como tokens `comentario` en el archivo `.back`, y cada salto de línea como `LF`, para que los errores se reporten en la línea correcta.
 
 ---
 
